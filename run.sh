@@ -9,7 +9,7 @@ pkg update -y
 pkg install -y tur-repo git hub python fish android-tools wget htop speedtest-go \
     aria2 lsd rust php rclone termux-api ffmpeg fzf ripgrep uv ncdu \
     deno atomicparsley openssh ani-cli termux-am vim python-cryptography \
-    openjdk-25 golang msedit dos2unix walk python-psutil termux-services
+    openjdk-25 golang msedit dos2unix walk python-psutil termux-services clang make libcurl libandroid-support
 
 # Directory Structure
 mkdir -p "$HOME/bin" "$HOME/.termux"
@@ -28,7 +28,7 @@ export CARGO_BUILD_TARGET=aarch64-linux-android
 export ANDROID_API_LEVEL=24
 
 # Python Packages
-pip install --pre "yt-dlp[default,curl-cffi]" gallery-dl pip-autoremove zombie-imp thefuck pywidevine pyplayready
+pip install --pre "yt-dlp[default,curl-cffi]" curl-cffi gallery-dl pip-autoremove zombie-imp thefuck pywidevine pyplayready
 pip cache purge
 
 # Permissions & Cleanup

@@ -136,7 +136,13 @@ while true; do
             ;;
 
         g)
-            flock "$LOGDIR/.gallery_dl.lock" gallery-dl "$url"
+            gallery-dl "$url"
+            termux-wake-unlock
+            exit 0
+            ;;
+
+        c)
+            comic_downloader "$url"
             termux-wake-unlock
             exit 0
             ;;
@@ -148,7 +154,10 @@ while true; do
             termux-wake-unlock
             exit 0
             ;;
-
+        y)
+            logfile=$(new_log)
+            run_bg "$logfile" yt-dlp --3 --impersonate chrome "$url"
+            ;;
         q)
             echo "bye"
             termux-wake-unlock
